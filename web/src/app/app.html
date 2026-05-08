@@ -1,0 +1,87 @@
+<div class="min-h-screen px-4 py-10 md:px-10">
+  <header class="mx-auto mb-10 flex max-w-5xl items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-lime-400 to-flamingo-500 text-ink-900 shadow-glow">
+        <span class="text-xl font-extrabold">C</span>
+      </div>
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-white">CloudFin</h1>
+        <p class="text-xs uppercase tracking-[0.25em] text-slate-400">Vendors console</p>
+      </div>
+    </div>
+    <button class="btn-ghost" (click)="refresh()" [disabled]="loading()">
+      <span *ngIf="!loading()">↻ Refresh</span>
+      <span *ngIf="loading()">Loading…</span>
+    </button>
+  </header>
+
+  <main class="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_360px]">
+    <!-- List -->
+    <section class="card overflow-hidden">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
+        <h2 class="text-lg font-bold text-white">Vendors</h2>
+        <span class="pill bg-lime-500/15 text-lime-400">{{ vendors().length }} total</span>
+      </div>
+
+      <div *ngIf="error()" class="mx-6 mt-4 rounded-xl border border-flamingo-500/40 bg-flamingo-500/10 px-4 py-3 text-sm text-flamingo-400">
+        {{ error() }}
+      </div>
+
+      <div class="divide-y divide-white/5">
+        <div *ngFor="let v of vendors()"
+             class="flex items-center justify-between gap-4 px-6 py-4 transition hover:bg-white/5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="pill bg-flamingo-500/15 text-flamingo-400">#{{ v.id }}</span>
+              <span class="truncate font-semibold text-white">{{ v.name }}</span>
+            </div>
+            <p class="mt-1 truncate text-sm text-slate-400">{{ v.address || '—' }}</p>
+          </div>
+          <div class="flex shrink-0 gap-2">
+            <button class="btn-ghost !px-3 !py-1.5 text-sm" (click)="edit(v)">Edit</button>
+            <button class="btn-ghost !px-3 !py-1.5 text-sm hover:!border-flamingo-500/50 hover:!text-flamingo-400"
+                    (click)="remove(v)">Delete</button>
+          </div>
+        </div>
+
+        <div *ngIf="!loading() && vendors().length === 0" class="px-6 py-10 text-center text-sm text-slate-500">
+          No vendors yet. Add one on the right →
+        </div>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <aside class="card h-fit p-6">
+      <h2 class="mb-4 flex items-center gap-2 text-lg font-bold text-white">
+        <span class="h-2 w-2 rounded-full bg-lime-500"></span>
+        {{ editing() ? 'Edit vendor' : 'Add vendor' }}
+      </h2>
+
+      <form (ngSubmit)="submit()" class="space-y-4">
+        <div>
+          <label class="label">Id</label>
+          <input class="input" name="id" [(ngModel)]="draft.id" [disabled]="!!editing()" placeholder="e.g. 42" />
+        </div>
+        <div>
+          <label class="label">Name</label>
+          <input class="input" name="name" [(ngModel)]="draft.name" placeholder="Acme Co." />
+        </div>
+        <div>
+          <label class="label">Address</label>
+          <input class="input" name="address" [(ngModel)]="draft.address" placeholder="221B Baker St." />
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="submit" [class]="editing() ? 'btn-pink' : 'btn-primary'" class="flex-1">
+            {{ editing() ? 'Save changes' : 'Create' }}
+          </button>
+          <button type="button" class="btn-ghost" (click)="resetForm()">Cancel</button>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <footer class="mx-auto mt-12 max-w-5xl text-center text-xs text-slate-500">
+    Backed by ASP.NET Core · loader switchable in <code class="text-lime-400">appsettings.json</code>
+  </footer>
+</div>

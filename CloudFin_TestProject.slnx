@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CloudFin_TestProject/CloudFin_TestProject.csproj" />
+  <Project Path="Loaders/FileLoader/FileLoader.csproj" />
+  <Project Path="Loaders/SqlServerLoader/SqlServerLoader.csproj" />
+</Solution>

@@ -1,0 +1,32 @@
+@CloudFin_TestProject_HostAddress = http://localhost:5093
+
+### List vendors
+GET {{CloudFin_TestProject_HostAddress}}/api/vendors
+Accept: application/json
+
+### Get vendor by id
+GET {{CloudFin_TestProject_HostAddress}}/api/vendors/1
+Accept: application/json
+
+### Create vendor
+POST {{CloudFin_TestProject_HostAddress}}/api/vendors
+Content-Type: application/json
+
+{
+  "id": "10",
+  "name": "Vendor 10",
+  "address": "Address 10"
+}
+
+### Update vendor
+PUT {{CloudFin_TestProject_HostAddress}}/api/vendors/10
+Content-Type: application/json
+
+{
+  "id": "10",
+  "name": "Vendor 10 (updated)",
+  "address": "New Address"
+}
+
+### Delete vendor
+DELETE {{CloudFin_TestProject_HostAddress}}/api/vendors/10
